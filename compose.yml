@@ -1,0 +1,17 @@
+
+services:
+  app: 
+    image: circlepos/ruby:3.4.4-slim
+    environment:
+      - BUNDLE_GEMFILE=Gemfile
+    volumes:
+      - .:/app
+      - bundle_path:/usr/local/bundle
+    command: "bin/dev"
+    ports:
+      - "3000:3000"
+    tty: true
+    stdin_open: true
+
+volumes:
+  bundle_path:
